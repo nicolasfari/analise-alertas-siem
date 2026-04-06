@@ -1,33 +1,71 @@
 # analise-alertas-siem
-# Análise de Alertas em SIEM
+# Case – Investigação de Alerta em SIEM
 
 ## 1. Visão Geral
-Investigação de alerta em SIEM com foco na validação da detecção e classificação do incidente.
+Um alerta foi gerado no SIEM indicando possível execução de software malicioso em ambiente corporativo.
 
-## 2. Ferramentas
-Elastic SIEM
+## 2. Cenário
+O alerta envolvia:
+- Processo desconhecido
+- Execução em host interno
+- Usuário legítimo associado
 
-## 3. Cenário
-Alerta disparado após atividade suspeita em ambiente corporativo.
+---
 
-## 4. Análise Técnica
-- Identificação do processo
-- Correlação entre usuário e host
-- Análise da regra de detecção
+## 3. Análise Técnica
 
-## 5. Principais Achados
+### Identificação do Processo
+Foi identificado o processo:
 
-| Campo | Valor |
-|------|------|
-| Processo | cudominer.exe |
-| Usuário | chris |
-| Host | HR_02 |
-| Classificação | True Positive |
+    cudominer.exe
+
+Esse tipo de aplicação é comumente associado à mineração de criptomoeda.
+
+---
+
+### Contexto de Execução
+- Usuário: chris  
+- Host: HR_02  
+
+A execução não estava alinhada com o perfil do usuário.
+
+---
+
+### Validação
+A análise indicou que o processo não fazia parte de softwares autorizados no ambiente.
+
+---
+
+## 4. Correlação (Visão do Ataque)
+
+1. Execução de binário suspeito  
+2. Uso de recurso da máquina  
+3. Possível mineração não autorizada  
+
+---
+
+## 5. Análise de Risco
+
+Riscos identificados:
+- Uso indevido de recursos
+- Possível entrada inicial de malware
+- Persistência não verificada
+
+---
 
 ## 6. Conclusão
-Alerta classificado como verdadeiro positivo, indicando atividade maliciosa.
+
+O alerta foi classificado como verdadeiro positivo, indicando atividade maliciosa no endpoint.
+
+Ações recomendadas:
+- Remoção do binário
+- Verificação de persistência
+- Análise de origem da execução
+
+---
 
 ## 7. Habilidades Demonstradas
-- Análise em SIEM
-- Correlação de Eventos
-- Validação de Alertas
+
+- Análise em SIEM  
+- Validação de Alertas  
+- Investigação de Processos  
